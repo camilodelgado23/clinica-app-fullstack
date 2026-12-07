@@ -1,7 +1,5 @@
 # ClinicaApp – Documento de planeación
 
-Proyecto final, Módulo 12 · Python Senior AI · Camilo José Delgado Bolaños · Diciembre de 2026
-
 ## 1. Problema y dominio
 
 ClinicaApp es un sistema web full stack para gestionar los pacientes, las citas y la historia clínica de una clínica de consulta externa. Usa FastAPI, PostgreSQL y React, y tiene un módulo de IA que resume el historial de cada paciente.
@@ -238,10 +236,8 @@ flowchart TB
 4. **Fase 4 – Pruebas (11 dic):** pytest, pruebas manuales por rol, corrección de errores.
 5. **Fase 5 – Despliegue (11–12 dic):** Docker Compose; opcional Render (API + BD) y Vercel (frontend). Entrega del repositorio y defensa técnica.
 
-## 8. Uso de IA y entregables
+## 8. Uso de IA y repositorio
 
 **IA en el desarrollo:** apoyo para proponer el modelo de datos inicial, generar código base y redactar documentación. Las decisiones de arquitectura, las reglas de negocio y las pruebas se revisan y validan manualmente.
 
 **IA dentro del producto (HU-012):** resumen del historial clínico con un LLM configurable, con respaldo por reglas y anonimización previa.
-
-**Entregables:** documento de planeación · repositorio con la estructura `backend/`, `frontend/`, `docs/`, `README.md` · README con descripción, tecnologías y cómo ejecutar · sistema funcional con Docker Compose · defensa técnica.
