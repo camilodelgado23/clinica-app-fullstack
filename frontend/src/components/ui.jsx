@@ -188,7 +188,7 @@ export function Segmented({ options, value, onChange }) {
 // Fechas
 export const fmtFechaHora = (iso) =>
   new Date(iso).toLocaleString('es-CO', { dateStyle: 'medium', timeStyle: 'short' })
-export const fmtHora = (iso) => new Date(iso).toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' })
+export const fmtHora = (iso) => new Date(iso).toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit', hour12: false })
 export const fmtFecha = (iso) => new Date(iso + (iso.length === 10 ? 'T00:00' : '')).toLocaleDateString('es-CO', { dateStyle: 'medium' })
 export const hoyISO = () => {
   const d = new Date()

@@ -205,7 +205,9 @@ function GraficaDias({ dias }) {
   const max = Math.max(1, ...dias.map((d) => d.n))
   const hoy = hoyISO()
   const hoyN = dias.find((d) => d.fecha === hoy)?.n || 0
-  const promedio = dias.length ? (dias.reduce((s, d) => s + d.n, 0) / dias.length).toFixed(1) : 0
+  const promedio = dias.length
+    ? (dias.reduce((s, d) => s + d.n, 0) / dias.length).toLocaleString('es-CO', { maximumFractionDigits: 1 })
+    : 0
   return (
     <Card title="Citas por día">
       <p className="mb-3 text-xs text-slate">Últimas 2 semanas</p>
@@ -268,8 +270,8 @@ function GraficaInasistencia({ tasa }) {
             cx="60" cy="60" r={r} fill="none" stroke="var(--color-signal)" strokeWidth="10"
             strokeDasharray={`${c * tasa} ${c}`} strokeLinecap="round" transform="rotate(-90 60 60)"
           />
-          <text x="60" y="66" textAnchor="middle" fontSize="22" fontWeight="700" fill="var(--color-ink)">
-            {(tasa * 100).toFixed(0)}%
+          <text x="60" y="66" textAnchor="middle" fontSize="18" fontWeight="700" fill="var(--color-ink)">
+            {(tasa * 100).toLocaleString('es-CO', { maximumFractionDigits: 1 })} %
           </text>
         </svg>
       </div>

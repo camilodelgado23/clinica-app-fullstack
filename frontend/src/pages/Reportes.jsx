@@ -126,8 +126,8 @@ function AnilloInasistencia({ tasa }) {
           cx="60" cy="60" r={r} fill="none" stroke="var(--color-signal)" strokeWidth="10"
           strokeDasharray={`${c * tasa} ${c}`} strokeLinecap="round" transform="rotate(-90 60 60)"
         />
-        <text x="60" y="66" textAnchor="middle" fontSize="22" fontWeight="700" fill="var(--color-ink)">
-          {(tasa * 100).toFixed(0)}%
+        <text x="60" y="66" textAnchor="middle" fontSize="18" fontWeight="700" fill="var(--color-ink)">
+          {(tasa * 100).toLocaleString('es-CO', { maximumFractionDigits: 1 })} %
         </text>
       </svg>
     </div>
