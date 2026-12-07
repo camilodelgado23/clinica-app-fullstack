@@ -91,9 +91,9 @@ def run() -> None:
         hoy = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
         ocupados: set[tuple[int, datetime]] = set()
 
-        def hueco(medico: Medico, dia_offset: int) -> datetime:
+        def hueco(medico: Medico, dia_offset: int, horas: tuple[int, int] = (8, 16)) -> datetime:
             while True:
-                inicio = hoy + timedelta(days=dia_offset, hours=random.randint(8, 16),
+                inicio = hoy + timedelta(days=dia_offset, hours=random.randint(*horas),
                                          minutes=random.choice([0, 30]))
                 if (medico.id, inicio) not in ocupados:
                     ocupados.add((medico.id, inicio))
@@ -114,11 +114,22 @@ def run() -> None:
                 db.add(Consulta(cita=cita, diagnostico=diagnostico, tratamiento=tratamiento,
                                 notas="Paciente estable. Se explican signos de alarma."))
 
-        # Citas futuras (próximos 14 días, incluida la agenda de hoy en horario de la tarde)
-        for _ in range(30):
+        # Agenda de hoy (horario de la tarde), para que el panel del día no se vea vacío
+        for medico in medicos:
+            for _ in range(random.randint(2, 4)):
+                motivo = random.choice(CASOS)[0]
+                cita = Cita(paciente=random.choice(pacientes), medico=medico,
+                            fecha_hora=hueco(medico, 0, horas=(13, 17)),
+                            duracion_min=30, motivo=motivo,
+                            estado=random.choice([EstadoCita.programada, EstadoCita.confirmada]).value,
+                            creado_por=recepcion.id)
+                db.add(cita)
+
+        # Citas futuras (próximos 13 días)
+        for _ in range(35):
             medico = random.choice(medicos)
             motivo = random.choice(CASOS)[0]
-            cita = Cita(paciente=random.choice(pacientes), medico=medico, fecha_hora=hueco(medico, random.randint(1, 14)),
+            cita = Cita(paciente=random.choice(pacientes), medico=medico, fecha_hora=hueco(medico, random.randint(1, 13)),
                         duracion_min=30, motivo=motivo,
                         estado=random.choice([EstadoCita.programada, EstadoCita.confirmada]).value,
                         creado_por=recepcion.id)
