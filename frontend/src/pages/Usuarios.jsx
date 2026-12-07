@@ -23,7 +23,7 @@ export default function Usuarios() {
 
   return (
     <>
-      <PageHeader title="Usuarios" actions={<Button onClick={() => setNuevo(true)}>Nuevo usuario</Button>} />
+      <PageHeader eyebrow="Usuarios" title="Gestión de usuarios" actions={<Button onClick={() => setNuevo(true)}>Nuevo usuario</Button>} />
       <Card>
         <div className="mb-4 space-y-2">
           <Alert>{error || msg}</Alert>
@@ -36,13 +36,13 @@ export default function Usuarios() {
             {data?.map((u) => (
               <tr key={u.id}>
                 <Td className="font-medium">{u.nombre}</Td>
-                <Td className="text-slate-600">{u.email}</Td>
+                <Td className="text-slate">{u.email}</Td>
                 <Td>{ROL[u.rol]}</Td>
                 <Td>
-                  <span className={u.activo ? 'text-emerald-700' : 'text-slate-400'}>{u.activo ? 'Activo' : 'Inactivo'}</span>
+                  <span className={u.activo ? 'font-medium text-ink' : 'text-slate'}>{u.activo ? 'Activo' : 'Inactivo'}</span>
                 </Td>
                 <Td className="text-right">
-                  <Button size="sm" variant={u.activo ? 'danger' : 'secondary'} onClick={() => alternar(u)}>
+                  <Button size="sm" variant={u.activo ? 'danger' : 'ghost'} onClick={() => alternar(u)}>
                     {u.activo ? 'Desactivar' : 'Activar'}
                   </Button>
                 </Td>
@@ -103,7 +103,7 @@ function UsuarioForm({ open, onClose, onSaved }) {
           </Field>
         </div>
         <div className="flex justify-end gap-2">
-          <Button type="button" variant="secondary" onClick={onClose}>
+          <Button type="button" variant="ghost" onClick={onClose}>
             Cancelar
           </Button>
           <Button>Crear usuario</Button>

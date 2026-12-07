@@ -5,16 +5,16 @@ const cx = (...c) => c.filter(Boolean).join(' ')
 
 export function Button({ variant = 'primary', size = 'md', className, ...props }) {
   const variants = {
-    primary: 'bg-brand-600 text-white hover:bg-brand-700 disabled:bg-brand-600/50',
-    secondary: 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-50',
-    danger: 'bg-white text-red-700 border border-red-200 hover:bg-red-50',
-    ghost: 'text-slate-600 hover:bg-slate-100',
+    primary: 'bg-action text-paper shadow-[0_4px_10px_rgba(0,0,0,0.05)] hover:bg-action/90 disabled:bg-action/50',
+    dark: 'bg-ink text-paper shadow-[0_4px_10px_rgba(0,0,0,0.05)] hover:bg-ink/90 disabled:bg-ink/50',
+    ghost: 'border border-fog bg-transparent text-ink hover:bg-mist disabled:text-slate',
+    danger: 'border border-fog bg-transparent text-ink hover:bg-mist disabled:text-slate',
   }
-  const sizes = { sm: 'px-2.5 py-1 text-xs', md: 'px-4 py-2 text-sm' }
+  const sizes = { sm: 'h-[30px] px-3 text-xs', md: 'h-10 px-5 text-sm' }
   return (
     <button
       className={cx(
-        'inline-flex items-center justify-center gap-1.5 rounded-lg font-medium transition-colors disabled:cursor-not-allowed',
+        'inline-flex items-center justify-center gap-1.5 rounded-full font-medium transition-colors disabled:cursor-not-allowed',
         variants[variant], sizes[size], className,
       )}
       {...props}
@@ -22,21 +22,26 @@ export function Button({ variant = 'primary', size = 'md', className, ...props }
   )
 }
 
+export function Eyebrow({ children, className }) {
+  if (!children) return null
+  return <p className={cx('text-xs font-medium uppercase tracking-[0.2em] text-ember', className)}>{children}</p>
+}
+
 export function Field({ label, error, children, className }) {
   return (
     <label className={cx('block', className)}>
-      <span className="mb-1 block text-sm font-medium text-slate-700">{label}</span>
+      <span className="mb-1.5 block text-sm font-medium text-ink">{label}</span>
       {children}
-      {error && <span className="mt-1 block text-xs text-red-600">{error}</span>}
+      {error && <span className="mt-1 block text-xs text-red-600 dark:text-red-400">{error}</span>}
     </label>
   )
 }
 
 const inputCls =
-  'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100'
+  'h-11 w-full rounded-[6px] border border-fog bg-paper px-3 text-sm text-ink outline-none focus:outline-2 focus:outline-action focus:outline-offset-1'
 
 export const Input = (props) => <input className={inputCls} {...props} />
-export const Textarea = (props) => <textarea className={cx(inputCls, 'min-h-24')} {...props} />
+export const Textarea = (props) => <textarea className={cx(inputCls, 'h-auto min-h-24 py-2')} {...props} />
 export const Select = ({ children, ...props }) => (
   <select className={inputCls} {...props}>
     {children}
@@ -45,36 +50,37 @@ export const Select = ({ children, ...props }) => (
 
 export function Card({ title, actions, children, className }) {
   return (
-    <section className={cx('rounded-xl border border-slate-200 bg-white', className)}>
+    <section className={cx('rounded-card border border-fog bg-paper', className)}>
       {(title || actions) && (
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-3">
-          <h2 className="font-semibold text-slate-800">{title}</h2>
+        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-fog px-6 py-4">
+          <h2 className="text-lg font-medium text-ink">{title}</h2>
           <div className="flex flex-wrap gap-2">{actions}</div>
         </header>
       )}
-      <div className="p-5">{children}</div>
+      <div className="p-6">{children}</div>
     </section>
   )
 }
 
-export function PageHeader({ title, subtitle, actions }) {
+export function PageHeader({ eyebrow, title, subtitle, actions }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="text-2xl font-semibold text-slate-900">{title}</h1>
-        {subtitle && <p className="mt-1 text-sm text-slate-500">{subtitle}</p>}
+        <Eyebrow className="mb-2">{eyebrow}</Eyebrow>
+        <h1 className="text-[44px] font-bold leading-[1.07] tracking-[-0.01em] text-ink">{title}</h1>
+        {subtitle && <p className="mt-2 text-base text-slate">{subtitle}</p>}
       </div>
-      <div className="flex flex-wrap gap-2">{actions}</div>
+      <div className="flex flex-wrap items-end gap-2">{actions}</div>
     </div>
   )
 }
 
 const ESTADO_ESTILO = {
-  programada: 'bg-sky-50 text-sky-700 ring-sky-200',
-  confirmada: 'bg-indigo-50 text-indigo-700 ring-indigo-200',
-  atendida: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
-  cancelada: 'bg-slate-100 text-slate-600 ring-slate-200',
-  no_asistio: 'bg-amber-50 text-amber-800 ring-amber-200',
+  programada: 'border border-fog text-slate',
+  confirmada: 'bg-ice text-indigo',
+  atendida: 'bg-ink text-paper',
+  cancelada: 'border border-dashed border-steel text-slate line-through',
+  no_asistio: 'bg-mist text-ink',
 }
 export const ESTADO_TEXTO = {
   programada: 'Programada',
@@ -86,7 +92,7 @@ export const ESTADO_TEXTO = {
 
 export function EstadoBadge({ estado }) {
   return (
-    <span className={cx('inline-flex rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset', ESTADO_ESTILO[estado])}>
+    <span className={cx('inline-flex h-6 items-center rounded-full px-3 text-xs font-medium', ESTADO_ESTILO[estado])}>
       {ESTADO_TEXTO[estado] || estado}
     </span>
   )
@@ -95,11 +101,11 @@ export function EstadoBadge({ estado }) {
 export function Alert({ kind = 'error', children }) {
   if (!children) return null
   const styles = {
-    error: 'border-red-200 bg-red-50 text-red-800',
-    ok: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-    info: 'border-sky-200 bg-sky-50 text-sky-800',
+    error: 'border-red-200 bg-red-50 text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300',
+    ok: 'border-fog bg-mist text-ink',
+    info: 'border-[#bfdbfe] bg-ice text-indigo dark:border-[#1e3a5f]',
   }
-  return <div className={cx('rounded-lg border px-4 py-3 text-sm', styles[kind])}>{children}</div>
+  return <div className={cx('rounded-[12px] border px-4 py-3 text-sm', styles[kind])}>{children}</div>
 }
 
 export function Modal({ open, title, onClose, children, wide }) {
@@ -111,33 +117,36 @@ export function Modal({ open, title, onClose, children, wide }) {
   }, [open, onClose])
   if (!open) return null
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/40 p-4 sm:p-10" onMouseDown={onClose}>
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 p-4 sm:p-10" onMouseDown={onClose}>
       <div
-        className={cx('w-full rounded-xl bg-white shadow-xl', wide ? 'max-w-3xl' : 'max-w-lg')}
+        className={cx(
+          'w-full rounded-2xl border border-fog bg-paper shadow-[0_20px_25px_-5px_rgba(0,0,0,0.05),0_8px_10px_-6px_rgba(0,0,0,0.05)]',
+          wide ? 'max-w-3xl' : 'max-w-lg',
+        )}
         onMouseDown={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
       >
-        <header className="flex items-center justify-between border-b border-slate-100 px-5 py-3">
-          <h2 className="font-semibold">{title}</h2>
-          <button onClick={onClose} className="rounded p-1 text-slate-400 hover:bg-slate-100" aria-label="Cerrar">
+        <header className="flex items-center justify-between border-b border-fog px-6 py-4">
+          <h2 className="text-lg font-medium text-ink">{title}</h2>
+          <button onClick={onClose} className="rounded-full p-1 text-slate hover:bg-mist" aria-label="Cerrar">
             ✕
           </button>
         </header>
-        <div className="p-5">{children}</div>
+        <div className="p-6">{children}</div>
       </div>
     </div>
   )
 }
 
-export const Empty = ({ children }) => <p className="py-8 text-center text-sm text-slate-500">{children}</p>
-export const Loading = () => <p className="py-8 text-center text-sm text-slate-400">Cargando…</p>
+export const Empty = ({ children }) => <p className="py-8 text-center text-sm text-slate">{children}</p>
+export const Loading = () => <p className="py-8 text-center text-sm text-slate">Cargando…</p>
 
 export function Table({ head, children }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-left text-sm">
-        <thead className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
+        <thead className="border-b border-fog text-xs uppercase tracking-[0.05em] text-slate">
           <tr>
             {head.map((h) => (
               <th key={h} className="px-3 py-2 font-medium">
@@ -146,13 +155,35 @@ export function Table({ head, children }) {
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-100">{children}</tbody>
+        <tbody className="divide-y divide-mist">{children}</tbody>
       </table>
     </div>
   )
 }
 
-export const Td = ({ className, ...p }) => <td className={cx('px-3 py-2.5 align-top', className)} {...p} />
+export const Td = ({ className, ...p }) => <td className={cx('px-3 py-3 align-top', className)} {...p} />
+
+export function Segmented({ options, value, onChange }) {
+  return (
+    <div className="inline-flex rounded-full bg-mist p-0.5">
+      {options.map((o) => (
+        <button
+          key={o.value}
+          type="button"
+          onClick={() => onChange(o.value)}
+          className={cx(
+            'rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors',
+            value === o.value
+              ? 'bg-paper text-ink shadow-[0_4px_10px_rgba(0,0,0,0.05)]'
+              : 'text-slate hover:text-ink',
+          )}
+        >
+          {o.label}
+        </button>
+      ))}
+    </div>
+  )
+}
 
 // Fechas
 export const fmtFechaHora = (iso) =>

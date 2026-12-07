@@ -1,14 +1,57 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --color-brand-50: #eef7f6;
-  --color-brand-100: #d5ecea;
-  --color-brand-500: #14857a;
-  --color-brand-600: #0f6e65;
-  --color-brand-700: #0c5851;
+
+  /* Neutros */
+  --color-paper: #fcfcfc;      /* fondo de página y de tarjetas */
+  --color-ink: #202020;        /* texto principal y botón oscuro */
+  --color-mist: #f0f0f0;       /* pista de controles segmentados, avatar, divisores internos */
+  --color-fog: #e0e0e0;        /* borde fino de tarjetas, inputs y botones fantasma */
+  --color-ash: #e5e7eb;        /* borde del menú flotante */
+  --color-steel: #c2c2c2;      /* barras secundarias en gráficas, canceladas */
+  --color-graphite: #838383;   /* barras de días pasados (solo gráficos, NO texto pequeño) */
+  --color-slate: #646464;      /* texto secundario: cumple 4.5:1 sobre paper */
+
+  /* Azules: dos roles distintos, no mezclarlos */
+  --color-action: #2563eb;     /* SOLO el botón de la acción principal y el foco */
+  --color-signal: #3b82f6;     /* acento: logo, punto de menú activo, resaltados en gráficas */
+  --color-ice: #e0ecfc;        /* fondo suave: estado "confirmada", tarjeta de IA, píldora seleccionada */
+  --color-indigo: #1e40af;     /* texto sobre ice */
+
+  /* Etiqueta superior (eyebrow) */
+  --color-ember: #b45309;      /* versión oscura del ámbar para que cumpla contraste */
+
+  --radius-card: 12px;
+  --radius-input: 6px;
+}
+
+/* Modo oscuro: se invierten los mismos tokens, los componentes no cambian */
+.dark {
+  --color-paper: #19191b;
+  --color-ink: #f2f2f2;
+  --color-mist: #27272a;
+  --color-fog: #3a3a3e;
+  --color-ash: #3a3a3e;
+  --color-steel: #52525b;
+  --color-graphite: #8b8b92;
+  --color-slate: #a3a3ab;
+
+  --color-action: #3b82f6;
+  --color-signal: #60a5fa;
+  --color-ice: #15274a;
+  --color-indigo: #93c5fd;
+
+  --color-ember: #fbbf24;
 }
 
 body {
-  @apply text-slate-800 antialiased;
+  @apply bg-paper text-ink antialiased;
+  color-scheme: light;
+}
+
+.dark body {
+  color-scheme: dark;
 }

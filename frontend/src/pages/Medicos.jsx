@@ -13,10 +13,11 @@ export default function Medicos() {
   return (
     <>
       <PageHeader
-        title="Médicos"
+        eyebrow="Médicos"
+        title="Equipo médico"
         actions={
           <>
-            <Button variant="secondary" onClick={() => setNuevaEsp(true)}>
+            <Button variant="dark" onClick={() => setNuevaEsp(true)}>
               Nueva especialidad
             </Button>
             <Button onClick={() => setNuevoMedico(true)}>Nuevo médico</Button>
@@ -36,8 +37,8 @@ export default function Medicos() {
                 <tr key={m.id}>
                   <Td className="font-medium">{m.nombre}</Td>
                   <Td>{m.especialidad}</Td>
-                  <Td className="text-slate-600">{m.registro_medico}</Td>
-                  <Td className="text-slate-600">{m.email}</Td>
+                  <Td className="text-slate">{m.registro_medico}</Td>
+                  <Td className="text-slate">{m.email}</Td>
                 </tr>
               ))}
             </Table>
@@ -48,7 +49,7 @@ export default function Medicos() {
             {especialidades.data?.map((e) => (
               <li key={e.id}>
                 <p className="font-medium">{e.nombre}</p>
-                {e.descripcion && <p className="text-slate-500">{e.descripcion}</p>}
+                {e.descripcion && <p className="text-slate">{e.descripcion}</p>}
               </li>
             ))}
           </ul>
@@ -129,7 +130,7 @@ function MedicoForm({ open, especialidades, onClose, onSaved }) {
           </Field>
         </div>
         <div className="flex justify-end gap-2">
-          <Button type="button" variant="secondary" onClick={onClose}>
+          <Button type="button" variant="ghost" onClick={onClose}>
             Cancelar
           </Button>
           <Button>Crear médico</Button>
@@ -168,7 +169,7 @@ function EspecialidadForm({ open, onClose, onSaved }) {
           <Input value={descripcion} onChange={(e) => setDescripcion(e.target.value)} />
         </Field>
         <div className="flex justify-end gap-2">
-          <Button type="button" variant="secondary" onClick={onClose}>
+          <Button type="button" variant="ghost" onClick={onClose}>
             Cancelar
           </Button>
           <Button>Crear</Button>

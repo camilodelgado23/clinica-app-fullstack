@@ -36,7 +36,7 @@ export default function Citas() {
 
   return (
     <>
-      <PageHeader title="Citas" subtitle="Agenda de la clínica" actions={<Button onClick={() => setNueva(true)}>Nueva cita</Button>} />
+      <PageHeader eyebrow="Citas" title="Agenda de la clínica" actions={<Button onClick={() => setNueva(true)}>Nueva cita</Button>} />
 
       <Card className="mb-6">
         <div className="grid gap-4 sm:grid-cols-4">
@@ -87,19 +87,19 @@ export default function Citas() {
                 <tr key={c.id}>
                   <Td className="whitespace-nowrap">
                     {fmtFechaHora(c.fecha_hora)}
-                    <span className="block text-xs text-slate-500">{c.duracion_min} min</span>
+                    <span className="block text-xs text-slate">{c.duracion_min} min</span>
                   </Td>
                   <Td>
                     <Link to={`/pacientes/${c.paciente_id}`} className="font-medium hover:underline">
                       {c.paciente}
                     </Link>
-                    <span className="block text-xs text-slate-500">{c.paciente_documento}</span>
+                    <span className="block text-xs text-slate">{c.paciente_documento}</span>
                   </Td>
                   <Td>
                     {c.medico}
-                    <span className="block text-xs text-slate-500">{c.especialidad}</span>
+                    <span className="block text-xs text-slate">{c.especialidad}</span>
                   </Td>
-                  <Td className="text-slate-600">{c.motivo}</Td>
+                  <Td className="text-slate">{c.motivo}</Td>
                   <Td>
                     <EstadoBadge estado={c.estado} />
                   </Td>
@@ -107,17 +107,17 @@ export default function Citas() {
                     {activa && (
                       <div className="flex flex-wrap gap-1">
                         {c.estado === 'programada' && !pasada && (
-                          <Button size="sm" variant="secondary" onClick={() => accion(c, 'confirmada')}>
+                          <Button size="sm" variant="dark" onClick={() => accion(c, 'confirmada')}>
                             Confirmar
                           </Button>
                         )}
                         {!pasada && (
-                          <Button size="sm" variant="secondary" onClick={() => setReprogramar(c)}>
+                          <Button size="sm" variant="ghost" onClick={() => setReprogramar(c)}>
                             Reprogramar
                           </Button>
                         )}
                         {pasada && (
-                          <Button size="sm" variant="secondary" onClick={() => accion(c, 'no_asistio')}>
+                          <Button size="sm" variant="ghost" onClick={() => accion(c, 'no_asistio')}>
                             No asistió
                           </Button>
                         )}
@@ -219,15 +219,15 @@ export function CitaForm({ open, onClose, onSaved, pacienteInicial }) {
         <Alert>{error}</Alert>
         <Field label="Paciente">
           {paciente ? (
-            <div className="flex items-center justify-between rounded-lg border border-slate-300 px-3 py-2 text-sm">
+            <div className="flex items-center justify-between rounded-lg border border-fog px-3 py-2 text-sm">
               <span>
                 <strong>
                   {paciente.nombres} {paciente.apellidos}
                 </strong>{' '}
-                <span className="text-slate-500">· {paciente.documento}</span>
+                <span className="text-slate">· {paciente.documento}</span>
               </span>
               {!pacienteInicial && (
-                <button type="button" className="text-brand-700 hover:underline" onClick={() => setPaciente(null)}>
+                <button type="button" className="text-action hover:underline" onClick={() => setPaciente(null)}>
                   Cambiar
                 </button>
               )}
@@ -236,15 +236,15 @@ export function CitaForm({ open, onClose, onSaved, pacienteInicial }) {
             <div className="relative">
               <Input placeholder="Escribe documento o nombre…" value={q} onChange={(e) => setQ(e.target.value)} autoFocus />
               {resultados.length > 0 && (
-                <ul className="absolute z-10 mt-1 w-full overflow-hidden rounded-lg border border-slate-200 bg-white shadow-lg">
+                <ul className="absolute z-10 mt-1 w-full overflow-hidden rounded-lg border border-fog bg-paper shadow-lg">
                   {resultados.map((p) => (
                     <li key={p.id}>
                       <button
                         type="button"
                         onClick={() => setPaciente(p)}
-                        className="block w-full px-3 py-2 text-left text-sm hover:bg-slate-50"
+                        className="block w-full px-3 py-2 text-left text-sm hover:bg-mist"
                       >
-                        {p.nombres} {p.apellidos} <span className="text-slate-500">· {p.documento}</span>
+                        {p.nombres} {p.apellidos} <span className="text-slate">· {p.documento}</span>
                       </button>
                     </li>
                   ))}
@@ -288,14 +288,14 @@ export function CitaForm({ open, onClose, onSaved, pacienteInicial }) {
         </div>
 
         {form.medico_id && form.fecha && (
-          <div className="rounded-lg bg-slate-50 p-3 text-sm">
-            <p className="mb-1 font-medium text-slate-700">Horarios ocupados del médico ese día</p>
+          <div className="rounded-lg bg-mist p-3 text-sm">
+            <p className="mb-1 font-medium text-ink">Horarios ocupados del médico ese día</p>
             {ocupadasActivas.length === 0 ? (
-              <p className="text-slate-500">Ninguno, la agenda está libre.</p>
+              <p className="text-slate">Ninguno, la agenda está libre.</p>
             ) : (
               <div className="flex flex-wrap gap-2">
                 {ocupadasActivas.map((c) => (
-                  <span key={c.id} className="rounded bg-white px-2 py-0.5 text-xs ring-1 ring-slate-200">
+                  <span key={c.id} className="rounded bg-paper px-2 py-0.5 text-xs border border-fog">
                     {fmtHora(c.fecha_hora)} · {c.duracion_min} min
                   </span>
                 ))}
@@ -305,7 +305,7 @@ export function CitaForm({ open, onClose, onSaved, pacienteInicial }) {
         )}
 
         <div className="flex justify-end gap-2">
-          <Button type="button" variant="secondary" onClick={onClose}>
+          <Button type="button" variant="ghost" onClick={onClose}>
             Cancelar
           </Button>
           <Button disabled={guardando}>{guardando ? 'Agendando…' : 'Agendar'}</Button>
@@ -342,7 +342,7 @@ function Reprogramar({ cita, onClose, onSaved }) {
     <Modal open={Boolean(cita)} title="Reprogramar cita" onClose={onClose}>
       {cita && (
         <form onSubmit={guardar} className="space-y-4">
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-slate">
             {cita.paciente} con {cita.medico}
           </p>
           <Alert>{error}</Alert>
@@ -355,7 +355,7 @@ function Reprogramar({ cita, onClose, onSaved }) {
             </Field>
           </div>
           <div className="flex justify-end gap-2">
-            <Button type="button" variant="secondary" onClick={onClose}>
+            <Button type="button" variant="ghost" onClick={onClose}>
               Cerrar
             </Button>
             <Button>Guardar</Button>

@@ -33,12 +33,13 @@ export default function PacienteDetalle() {
   return (
     <>
       <PageHeader
+        eyebrow="Paciente"
         title={`${p.nombres} ${p.apellidos}`}
         subtitle={`${DOC[p.tipo_documento]} ${p.documento} · ${edad(p.fecha_nacimiento)} años`}
         actions={
           gestion && (
             <>
-              <Button variant="secondary" onClick={() => setEditar(true)}>
+              <Button variant="ghost" onClick={() => setEditar(true)}>
                 Editar datos
               </Button>
               <Button onClick={() => setAgendar(true)}>Agendar cita</Button>
@@ -73,12 +74,12 @@ export default function PacienteDetalle() {
                     <Td className="whitespace-nowrap">{fmtFechaHora(c.fecha_hora)}</Td>
                     <Td>
                       {c.medico}
-                      <span className="block text-xs text-slate-500">{c.especialidad}</span>
+                      <span className="block text-xs text-slate">{c.especialidad}</span>
                     </Td>
-                    <Td className="text-slate-600">{c.motivo}</Td>
+                    <Td className="text-slate">{c.motivo}</Td>
                     <Td>
                       {usuario.rol === 'medico' && ['programada', 'confirmada'].includes(c.estado) ? (
-                        <Link to={`/citas/${c.id}/atender`} className="text-sm font-medium text-brand-700 hover:underline">
+                        <Link to={`/citas/${c.id}/atender`} className="text-sm font-medium text-action hover:underline">
                           Atender
                         </Link>
                       ) : (
@@ -117,8 +118,8 @@ export default function PacienteDetalle() {
 function Dato({ k, v }) {
   return (
     <div>
-      <dt className="text-xs uppercase tracking-wide text-slate-400">{k}</dt>
-      <dd className="text-slate-800">{v || '—'}</dd>
+      <dt className="text-xs uppercase tracking-wide text-slate">{k}</dt>
+      <dd className="text-ink">{v || '—'}</dd>
     </div>
   )
 }

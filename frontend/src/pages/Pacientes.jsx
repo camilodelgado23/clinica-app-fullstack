@@ -23,8 +23,8 @@ export default function Pacientes() {
   return (
     <>
       <PageHeader
-        title="Pacientes"
-        subtitle={data ? `${data.total} paciente(s)` : ''}
+        eyebrow="Pacientes"
+        title={data ? `${data.total} pacientes registrados` : 'Pacientes'}
         actions={puedeEditar && <Button onClick={() => setEditando({})}>Nuevo paciente</Button>}
       />
       <Card>
@@ -36,8 +36,22 @@ export default function Pacientes() {
             setBusqueda(q)
           }}
         >
-          <Input placeholder="Buscar por documento, nombres o apellidos" value={q} onChange={(e) => setQ(e.target.value)} />
-          <Button variant="secondary">Buscar</Button>
+          <div className="relative flex-1">
+            <svg
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="M21 21l-4.3-4.3" strokeLinecap="round" />
+            </svg>
+            <Input
+              className="pl-10"
+              placeholder="Buscar por documento, nombres o apellidos"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+            />
+          </div>
+          <Button variant="ghost">Buscar</Button>
         </form>
         <Alert>{error}</Alert>
         {cargando ? (
@@ -49,11 +63,11 @@ export default function Pacientes() {
             <Table head={['Documento', 'Nombre', 'Nacimiento', 'Teléfono', 'EPS', '']}>
               {data.items.map((p) => (
                 <tr key={p.id}>
-                  <Td className="whitespace-nowrap text-slate-600">
+                  <Td className="whitespace-nowrap text-slate">
                     {p.tipo_documento} {p.documento}
                   </Td>
                   <Td>
-                    <Link to={`/pacientes/${p.id}`} className="font-medium hover:underline">
+                    <Link to={`/pacientes/${p.id}`} className="font-medium text-ink hover:underline">
                       {p.nombres} {p.apellidos}
                     </Link>
                   </Td>
@@ -70,15 +84,15 @@ export default function Pacientes() {
                 </tr>
               ))}
             </Table>
-            <div className="mt-4 flex items-center justify-between text-sm text-slate-500">
+            <div className="mt-4 flex items-center justify-between text-sm text-slate">
               <span>
                 Página {page} de {paginas}
               </span>
               <div className="flex gap-2">
-                <Button size="sm" variant="secondary" disabled={page <= 1} onClick={() => setPage(page - 1)}>
+                <Button size="sm" variant="ghost" disabled={page <= 1} onClick={() => setPage(page - 1)}>
                   Anterior
                 </Button>
-                <Button size="sm" variant="secondary" disabled={page >= paginas} onClick={() => setPage(page + 1)}>
+                <Button size="sm" variant="ghost" disabled={page >= paginas} onClick={() => setPage(page + 1)}>
                   Siguiente
                 </Button>
               </div>
@@ -181,7 +195,7 @@ export function PacienteForm({ paciente, onClose, onSaved }) {
           </Field>
         </div>
         <div className="flex justify-end gap-2">
-          <Button type="button" variant="secondary" onClick={onClose}>
+          <Button type="button" variant="ghost" onClick={onClose}>
             Cancelar
           </Button>
           <Button disabled={guardando}>{guardando ? 'Guardando…' : 'Guardar'}</Button>

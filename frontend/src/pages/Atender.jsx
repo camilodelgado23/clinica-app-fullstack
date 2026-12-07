@@ -2,14 +2,23 @@ import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { api } from '../api'
 import Historial from '../components/Historial'
-import { Alert, Button, Card, Field, Input, Loading, PageHeader, Textarea, fmtFechaHora } from '../components/ui'
+import { Alert, Button, Card, Eyebrow, Field, Input, Loading, Textarea, fmtHora } from '../components/ui'
 import { useApi } from '../hooks'
+
+const SEXO = { F: 'Femenino', M: 'Masculino', O: 'Otro' }
+
+function edad(fecha) {
+  const n = new Date(fecha + 'T00:00')
+  const h = new Date()
+  return h.getFullYear() - n.getFullYear() - (h < new Date(h.getFullYear(), n.getMonth(), n.getDate()) ? 1 : 0)
+}
 
 // Registrar la consulta de una cita (HU-009)
 export default function Atender() {
   const { id } = useParams()
   const navigate = useNavigate()
   const { data: cita, error, cargando } = useApi(`/citas/${id}`)
+  const paciente = useApi(cita ? `/pacientes/${cita.paciente_id}` : null)
   const [form, setForm] = useState({ diagnostico: '', tratamiento: '', notas: '' })
   const [errorForm, setErrorForm] = useState('')
   const [guardando, setGuardando] = useState(false)
@@ -32,10 +41,20 @@ export default function Atender() {
     }
   }
 
+  const p = paciente.data
+
   return (
     <>
-      <PageHeader title={`Consulta: ${cita.paciente}`} subtitle={`${fmtFechaHora(cita.fecha_hora)} · ${cita.motivo}`} />
-      <div className="grid gap-6 lg:grid-cols-2">
+      <Eyebrow className="mb-2">
+        Consulta · Hoy {fmtHora(cita.fecha_hora)} · {cita.duracion_min} min
+      </Eyebrow>
+      <h1 className="text-[44px] font-bold leading-[1.07] tracking-[-0.01em] text-ink">{cita.paciente}</h1>
+      <p className="mt-2 mb-7 text-base text-slate">
+        {cita.paciente_documento}
+        {p && ` · ${edad(p.fecha_nacimiento)} años · ${SEXO[p.sexo]} · ${p.eps || 'sin EPS'}`} · {cita.motivo}
+      </p>
+
+      <div className="grid gap-6 lg:grid-cols-[1fr_460px]">
         <Card title="Registro de la consulta">
           {cita.tiene_consulta ? (
             <Alert kind="info">Esta cita ya tiene una consulta registrada.</Alert>
@@ -51,11 +70,14 @@ export default function Atender() {
               <Field label="Notas de evolución">
                 <Textarea value={form.notas} onChange={set('notas')} />
               </Field>
-              <div className="flex justify-end gap-2">
-                <Button type="button" variant="secondary" onClick={() => navigate(-1)}>
-                  Volver
-                </Button>
-                <Button disabled={guardando}>{guardando ? 'Guardando…' : 'Guardar y marcar atendida'}</Button>
+              <div className="flex items-center justify-between gap-3 border-t border-fog pt-4">
+                <p className="text-xs text-slate">Al guardar, la cita pasa a «Atendida»</p>
+                <div className="flex gap-2">
+                  <Button type="button" variant="ghost" onClick={() => navigate(-1)}>
+                    Volver
+                  </Button>
+                  <Button disabled={guardando}>{guardando ? 'Guardando…' : 'Guardar consulta'}</Button>
+                </div>
               </div>
             </form>
           )}
